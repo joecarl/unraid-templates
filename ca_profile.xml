@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommunityApplications>
+	<Profile>
+Unraid Docker templates maintained by **joecarl**.
+
+Apps currently in this repository:
+- **Mularr** — a web interface and automation bridge for aMule, with qBittorrent-compatible APIs, Torznab indexers, and Telegram/Gluetun integration.
+
+For support with a specific app, please open an issue on its own GitHub repository (linked from that app's template).
+	</Profile>
+	<WebPage>https://github.com/joecarl</WebPage>
+</CommunityApplications>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+	<Name>mularr</Name>
+	<Repository>ghcr.io/joecarl/mularr:latest</Repository>
+	<Registry>https://github.com/joecarl/mularr/pkgs/container/mularr</Registry>
+	<Network>bridge</Network>
+	<Shell>bash</Shell>
+	<Privileged>false</Privileged>
+	<Icon>https://games.copinstar.com/img/mularr/mularr-icon-unraid.png</Icon>
+	<WebUI>http://[IP]:[PORT:8940]</WebUI>
+	<Overview>
+Mularr is a powerful integration for aMule that provides a functional web interface with a nostalgia-infused retro touch. It bridges the gap between classic P2P and modern automation tools by offering qBittorrent-compatible APIs and Torznab indexers, making it seamless to use aMule with apps like Sonarr and Radarr.
+
+Key features:
+- *Arr integration: native support for Sonarr/Radarr via qBittorrent and Torznab API compatibility (API Path: /api/as-torznab-indexer, URL Base: /api/as-qbittorrent).
+- Bundled aMule daemon: no separate aMule container needed.
+- Telegram integration: download-complete notifications via bot, and optional use of the Telegram network as a download provider.
+- VPN ready: built-in Gluetun health checks and automatic forwarded-port updates (set GLUETUN_ENABLED=true and route this container through your Gluetun container).
+- Retro-style responsive web UI with multiple themes (Windows XP Classic, Windows 11 Experimental).
+
+Notes:
+- The container runs as UID 1000 by default. On most Unraid systems this works out of the box; if you hit permission errors on your shares, add '--user 99:100' in Extra Parameters to run as nobody:users.
+- If no AUTH_USERNAME/AUTH_PASSWORD is set, the web UI and API are open without authentication. Set them if the port is reachable from untrusted networks.
+- For a HighID on the eD2k network, keep the eD2k TCP/UDP port mappings and forward them in your router (not needed when routing through Gluetun with port forwarding).
+	</Overview>
+	<Support>https://github.com/joecarl/mularr/issues</Support>
+	<Project>https://github.com/joecarl/mularr</Project>
+	<TemplateURL>https://raw.githubusercontent.com/joecarl/unraid-templates/main/templates/mularr.xml</TemplateURL>
+	<ReadMe>https://raw.githubusercontent.com/joecarl/mularr/main/README.md</ReadMe>
+	<Category>Downloaders: MediaApp:Other</Category>
+	<ExtraSearchTerms>amule emule ed2k p2p sonarr radarr telegram qbittorrent torznab</ExtraSearchTerms>
+	<Requires>Optional: a Gluetun container if you want to route traffic through a VPN.</Requires>
+	<Changes>Initial release for Unraid Community Applications.</Changes>
+	<Date>2026-08-03</Date>
+	<MinVer>6.10</MinVer>
+	<License>MIT</License>
+	<Screenshot>https://games.copinstar.com/img/mularr/mularr01.png</Screenshot>
+	<Screenshot>https://games.copinstar.com/img/mularr/mularr02.png</Screenshot>
+
+	<!-- Ports -->
+	<Config Name="WebUI Port" Target="8940" Default="8940" Mode="tcp" Description="Port for the Mularr web interface and API." Type="Port" Display="always" Required="true" Mask="false">8940</Config>
+	<Config Name="eD2k TCP Port" Target="4662" Default="4662" Mode="tcp" Description="aMule eD2k TCP port. Forward it in your router to get a HighID. Remove if routing through Gluetun." Type="Port" Display="always" Required="false" Mask="false">4662</Config>
+	<Config Name="eD2k UDP Port" Target="4672" Default="4672" Mode="udp" Description="aMule eD2k UDP port (Kad and extended protocol). Forward it in your router. Remove if routing through Gluetun." Type="Port" Display="always" Required="false" Mask="false">4672</Config>
+
+	<!-- Paths -->
+	<Config Name="Appdata" Target="/app/data" Default="/mnt/user/appdata/mularr" Mode="rw" Description="Persistent data: SQLite database and aMule configuration." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mularr</Config>
+	<Config Name="Downloads" Target="/downloads" Default="/mnt/user/downloads/mularr" Mode="rw" Description="Download storage. Completed files go to /downloads, in-progress files to /downloads/.incomplete (see AMULE_INCOMING_DIR / AMULE_TEMP_DIR)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/downloads/mularr</Config>
+
+	<!-- Auth -->
+	<Config Name="AUTH_USERNAME" Target="AUTH_USERNAME" Default="" Description="Username for the web UI and the qBittorrent-compatible API. Leave both auth fields empty to disable authentication (not recommended)." Type="Variable" Display="always" Required="false" Mask="false"/>
+	<Config Name="AUTH_PASSWORD" Target="AUTH_PASSWORD" Default="" Description="Password for the web UI and the qBittorrent-compatible API." Type="Variable" Display="always" Required="false" Mask="true"/>
+	<Config Name="API_KEY" Target="API_KEY" Default="" Description="API key to authenticate requests from other apps without login (needed for the Torznab integration with Sonarr/Radarr). Can also be used as password with username 'apikey' for the qBittorrent API." Type="Variable" Display="always" Required="false" Mask="true"/>
+	<Config Name="JWT_SECRET" Target="JWT_SECRET" Default="" Description="Secret used to sign JSON Web Tokens. If not set, a random secret is generated on startup and existing sessions are invalidated after each restart." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+
+	<!-- aMule -->
+	<Config Name="AMULE_INCOMING_DIR" Target="AMULE_INCOMING_DIR" Default="/downloads" Description="Directory (inside the container) where completed downloads are stored." Type="Variable" Display="advanced" Required="false" Mask="false">/downloads</Config>
+	<Config Name="AMULE_TEMP_DIR" Target="AMULE_TEMP_DIR" Default="/downloads/.incomplete" Description="Directory (inside the container) for in-progress downloads." Type="Variable" Display="advanced" Required="false" Mask="false">/downloads/.incomplete</Config>
+	<Config Name="AMULE_SHAREDDIR_RECURSIVE" Target="AMULE_SHAREDDIR_RECURSIVE" Default="" Description="Semicolon-separated absolute container paths to share recursively. When set, shared directories are managed at startup and become read-only in Settings." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+	<Config Name="AMULE_SHAREDDIR_EXPLICIT" Target="AMULE_SHAREDDIR_EXPLICIT" Default="" Description="Semicolon-separated absolute container paths to share (non-recursive)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+	<Config Name="AMULE_RESTART_INTERVAL_HOURS" Target="AMULE_RESTART_INTERVAL_HOURS" Default="12" Description="How often (in hours) the monitoring service automatically restarts the aMule daemon. Set to 0 to disable." Type="Variable" Display="advanced" Required="false" Mask="false">12</Config>
+
+	<!-- Telegram -->
+	<Config Name="TELEGRAM_BOT_TOKEN" Target="TELEGRAM_BOT_TOKEN" Default="" Description="Telegram bot token for notifications about system events and transfer completions." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+	<Config Name="TELEGRAM_CHAT_ID" Target="TELEGRAM_CHAT_ID" Default="" Description="Telegram chat ID for notifications." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+	<Config Name="TELEGRAM_TOPIC_ID" Target="TELEGRAM_TOPIC_ID" Default="" Description="Telegram topic ID for notifications (optional, for forum-style groups)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+
+	<!-- Gluetun / VPN -->
+	<Config Name="GLUETUN_ENABLED" Target="GLUETUN_ENABLED" Default="false" Description="Set to true when routing this container through a Gluetun container so the VPN forwarded port is automatically applied to aMule." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+	<Config Name="GLUETUN_API" Target="GLUETUN_API" Default="http://localhost:8000/v1" Description="Gluetun control server API URL." Type="Variable" Display="advanced" Required="false" Mask="false">http://localhost:8000/v1</Config>
+	<Config Name="GLUETUN_PORT_INDEX" Target="GLUETUN_PORT_INDEX" Default="" Description="When Gluetun forwards multiple ports, index of the 'ports' array to use instead of the default 'port' value. Leave empty for default behavior." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
