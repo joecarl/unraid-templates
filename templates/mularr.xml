@@ -6,7 +6,7 @@
 	<Network>bridge</Network>
 	<Shell>bash</Shell>
 	<Privileged>false</Privileged>
-	<Icon>https://games.copinstar.com/img/mularr/mularr-icon-unraid.png</Icon>
+	<Icon>https://raw.githubusercontent.com/joecarl/unraid-templates/main/images/mularr-icon.png</Icon>
 	<WebUI>http://[IP]:[PORT:8940]</WebUI>
 	<Overview>
 Mularr is a powerful integration for aMule that provides a functional web interface with a nostalgia-infused retro touch. It bridges the gap between classic P2P and modern automation tools by offering qBittorrent-compatible APIs and Torznab indexers, making it seamless to use aMule with apps like Sonarr and Radarr.
@@ -34,8 +34,8 @@ Notes:
 	<Date>2026-08-03</Date>
 	<MinVer>6.10</MinVer>
 	<License>MIT</License>
-	<Screenshot>https://games.copinstar.com/img/mularr/mularr01.png</Screenshot>
-	<Screenshot>https://games.copinstar.com/img/mularr/mularr02.png</Screenshot>
+	<Screenshot>https://raw.githubusercontent.com/joecarl/unraid-templates/main/images/mularr-screenshot.png</Screenshot>
+	<Screenshot>https://raw.githubusercontent.com/joecarl/unraid-templates/main/images/mularr-screenshot-2.png</Screenshot>
 
 	<!-- Ports -->
 	<Config Name="WebUI Port" Target="8940" Default="8940" Mode="tcp" Description="Port for the Mularr web interface and API." Type="Port" Display="always" Required="true" Mask="false">8940</Config>
